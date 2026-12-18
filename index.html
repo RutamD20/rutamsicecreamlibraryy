@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rutam's Exotic ICE CREAM Library</title>
+<meta name="claude:search" content="Website for Rutam's Exotic ICE CREAM Library, an ice cream shop in Shilaj, Ahmedabad. Browse the flavour shelf styled like library book spines, pick style and toppings, build an order, see opening hours (Monday to Saturday, 9am to 10pm) and find the address, phone and email. Playful, colourful, library-card theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{
+  --ink:#2a1a4a; --milk:#fffaf3; --paper:#ffffff; --muted:#5c4d78;
+  --berry:#e8456b; --mango:#ffb21f; --pista:#9fd08f; --blue:#5b8def; --choc:#5a3a2a;
+  --line:rgba(42,26,74,.18);
+  --display:"Young Serif",Georgia,serif; --body:"DM Sans",system-ui,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--ink:#fff3e6;--milk:#1d1233;--paper:#2a1d47;--muted:#c9bde3;--line:rgba(255,243,230,.22)}
+}
+:root[data-theme="dark"]{--ink:#fff3e6;--milk:#1d1233;--paper:#2a1d47;--muted:#c9bde3;--line:rgba(255,243,230,.22)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--milk);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+header.top{padding:1rem 0;border-bottom:2px solid var(--ink)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{font:1.05rem var(--display);text-decoration:none}
+nav a{margin-left:1.25rem;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+.hero{padding:3.5rem 0 2.5rem;display:grid;gap:2rem;grid-template-columns:1.2fr 1fr;align-items:center}@media(max-width:46rem){.hero{grid-template-columns:1fr}}
+.front svg{width:100%;height:auto;display:block}
+.hero h1{font:clamp(2.6rem,9vw,6rem)/.98 var(--display);margin:0 0 1.25rem;letter-spacing:-.01em}
+.hero h1 span{display:block}
+.hero h1 .s2{color:var(--berry)}
+.hero h1 .s3{color:var(--blue)}
+.hero p{max-width:34rem;font-size:1.2rem;color:var(--muted);margin:0 0 1.5rem}
+.status{display:inline-flex;align-items:center;gap:.6rem;border:2px solid var(--ink);border-radius:999px;padding:.4rem 1rem;font-weight:700;background:var(--paper)}
+.dot{width:.8rem;height:.8rem;border-radius:50%;background:var(--muted)}
+.status.open .dot{background:#2e9e4f}.status.closed .dot{background:var(--berry)}
+h2{font:clamp(1.8rem,5vw,2.8rem)/1.1 var(--display);margin:0 0 .5rem}
+section{padding:2.5rem 0}
+.lead{color:var(--muted);max-width:36rem;margin:0 0 1.5rem}
+/* Shelf */
+.shelf{display:flex;align-items:flex-end;gap:.4rem;overflow-x:auto;padding:1rem .5rem 0;border-bottom:10px solid var(--choc);min-height:15rem}
+.spine{flex:0 0 auto;width:3.6rem;border:2px solid var(--ink);border-bottom:0;border-radius:.5rem .5rem 0 0;color:#2a1a4a;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:.7rem 0;font:700 .95rem var(--body);transition:transform .2s}
+.spine:hover{transform:translateY(-.6rem)}
+.spine[aria-pressed="true"]{transform:translateY(-1.1rem);box-shadow:0 0 0 3px var(--ink)}
+.spine .t{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.02em}
+.spine .c{font-size:.7rem;font-weight:500}
+.card{margin-top:1.5rem;background:var(--paper);border:2px solid var(--ink);border-radius:.5rem;padding:1.25rem 1.5rem;display:grid;gap:.4rem;max-width:34rem;
+  background-image:repeating-linear-gradient(transparent 0 1.7rem,var(--line) 1.7rem 1.75rem)}
+.card h3{font:1.5rem var(--display);margin:0}
+.card .call{font-weight:700;color:var(--berry)}
+.card p{margin:0}
+/* Info */
+.grid{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+dl{margin:0}dt{font-weight:700;margin-top:.9rem}dd{margin:0;color:var(--muted)}
+table{border-collapse:collapse;width:100%}
+td{padding:.45rem 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:500}
+tr.today td{font-weight:700;color:var(--berry)}
+.btn{display:inline-block;margin:.4rem .5rem 0 0;padding:.7rem 1.3rem;border:2px solid var(--ink);border-radius:999px;font-weight:700;text-decoration:none;background:var(--mango);color:#2a1a4a}
+.btn.alt{background:var(--paper);color:var(--ink)}
+.btn:hover{background:var(--berry);color:#fff}
+footer{border-top:2px solid var(--ink);padding:1.5rem 0;color:var(--muted);font-size:.95rem}
+.note{font-size:.9rem;color:var(--muted)}
+
+.pick{display:grid;gap:1.5rem;grid-template-columns:minmax(9rem,12rem) 1fr;align-items:start;margin-top:1.5rem;background:var(--paper);border:2px solid var(--ink);border-radius:.5rem;padding:1.25rem 1.5rem}
+@media(max-width:34rem){.pick{grid-template-columns:1fr}}
+.pick svg{width:100%;max-width:12rem;height:auto}
+.pick h3{font:1.6rem var(--display);margin:0}
+.pick .call{font-weight:700;color:var(--berry)}
+.pick p{margin:.3rem 0}
+fieldset{border:0;padding:0;margin:.9rem 0 0}
+legend{font-weight:700;padding:0;margin-bottom:.3rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opts label{border:2px solid var(--ink);border-radius:999px;padding:.3rem .9rem;cursor:pointer;font-weight:500;background:var(--milk)}
+.opts label:has(input:checked){background:var(--mango);color:#2a1a4a;font-weight:700}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label:has(input:focus-visible){outline:3px solid var(--berry);outline-offset:2px}
+.price{font:1.8rem var(--display);margin:1rem 0 .3rem}
+.machine{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.machine svg{width:9rem;height:9rem;flex:none}
+.blades{transform-origin:100px 100px;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cols{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.cols div{border:2px solid var(--ink);border-radius:.5rem;padding:1rem 1.25rem;background:var(--paper)}
+.cols h3{font:1.25rem var(--display);margin:0 0 .3rem}
+#cart ul{list-style:none;margin:0 0 1rem;padding:0}
+#cart li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+#cart li small{display:block;color:var(--muted)}
+#cart button.rm{background:none;border:0;color:var(--berry);font-weight:700;cursor:pointer;padding:0;font:inherit}
+.total{font:1.5rem var(--display)}
+
+form.inq{display:grid;gap:1rem;max-width:34rem;background:var(--paper);border:2px solid var(--ink);border-radius:.5rem;padding:1.25rem 1.5rem}
+form.inq label{display:grid;gap:.3rem;font-weight:700}
+form.inq input{font:400 1rem var(--body);padding:.65rem .8rem;border:2px solid var(--ink);border-radius:.4rem;background:var(--milk);color:var(--ink);width:100%}
+form.inq .row{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+@media(max-width:30rem){form.inq .row{grid-template-columns:1fr}}
+button.btn{cursor:pointer;font:700 1rem var(--body)}
+@media (prefers-reduced-motion:reduce){.spine{transition:none}.blades{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Rutam's Exotic Ice Cream Library</a>
+  <nav><a href="#shelf">Flavours</a><a href="#churn">Churned &amp; gelato</a><a href="#cart">Order</a><a href="#inquiry">Inquiry</a><a href="#visit">Visit</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div class="txt">
+  <h1><span>Borrow</span><span class="s2">a scoop.</span><span class="s3">Keep the joy.</span></h1>
+  <p>A shelf of exotic ice cream flavours in Shilaj. Pick a spine, read its card, then take it home in a cone.</p>
+  <div class="status" id="status" role="status"><span class="dot"></span><span id="statusText">Checking hours…</span></div>
+  </div>
+  <div class="front"><svg viewBox="0 0 320 260" role="img" aria-label="Illustration of the shop front"><rect x="10" y="40" width="300" height="200" fill="#5b8def" stroke="#2a1a4a" stroke-width="4"/><rect x="10" y="10" width="300" height="34" fill="#2a1a4a"/><text x="160" y="33" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#fffaf3">ICE CREAM LIBRARY</text><g stroke="#2a1a4a" stroke-width="3"><path d="M10 44 h50 v34 a25 25 0 0 1 -50 0z" fill="#e8456b"/><path d="M60 44 h50 v34 a25 25 0 0 1 -50 0z" fill="#fffaf3"/><path d="M110 44 h50 v34 a25 25 0 0 1 -50 0z" fill="#e8456b"/><path d="M160 44 h50 v34 a25 25 0 0 1 -50 0z" fill="#fffaf3"/><path d="M210 44 h50 v34 a25 25 0 0 1 -50 0z" fill="#e8456b"/><path d="M260 44 h50 v34 a25 25 0 0 1 -50 0z" fill="#fffaf3"/></g><rect x="30" y="110" width="150" height="90" fill="#fffaf3" stroke="#2a1a4a" stroke-width="4"/><g stroke="#2a1a4a" stroke-width="2"><rect x="40" y="130" width="24" height="60" fill="#ffb21f"/><rect x="66" y="140" width="20" height="50" fill="#f58ba2"/><rect x="88" y="125" width="26" height="65" fill="#9fd08f"/><rect x="116" y="138" width="20" height="52" fill="#8fb0ff"/><rect x="138" y="128" width="30" height="62" fill="#c79a7e"/></g><rect x="205" y="110" width="80" height="130" fill="#2a1a4a"/><rect x="213" y="118" width="64" height="122" fill="#ffd9a0"/><circle cx="268" cy="180" r="4" fill="#2a1a4a"/><rect x="0" y="238" width="320" height="14" fill="#5a3a2a"/><path d="M293 70 l-16 40 h32z" fill="#e0a85c" stroke="#2a1a4a" stroke-width="2" transform="translate(0 -60) scale(1) translate(0 60)" opacity="0"/></svg><p class="note">Illustration. Real photos of the shop can replace it.</p></div>
+</div>
+
+<section id="shelf"><div class="wrap">
+  <h2>The flavour shelf</h2>
+  <p class="lead">Select a spine to open its catalogue card.</p>
+  <div class="shelf" id="shelfEl" role="group" aria-label="Flavour shelf"></div>
+  <div class="pick" id="pick" aria-live="polite"></div>
+  <p class="note">Flavours and prices are samples. Final menu and prices are confirmed at the counter.</p>
+</div></section>
+
+<section id="churn"><div class="wrap">
+  <h2>Churned ice cream and gelato</h2>
+  <div class="machine">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="6"/><g class="blades"><path d="M100 100 L100 20 Q150 40 100 100Z" fill="#e8456b"/><path d="M100 100 L180 100 Q160 150 100 100Z" fill="#ffb21f"/><path d="M100 100 L100 180 Q50 160 100 100Z" fill="#5b8def"/><path d="M100 100 L20 100 Q40 50 100 100Z" fill="#9fd08f"/></g><circle cx="100" cy="100" r="10" fill="currentColor"/></svg>
+    <p class="lead" style="margin:0">Our churned ice cream is spun by rotating blades inside a chilled drum, which keeps it dense and creamy. Choose it, or the softer, silkier gelato, for any flavour on the shelf.</p>
+  </div>
+  <div class="cols" style="margin-top:1.5rem">
+    <div><h3>Classic scoop</h3><p>The everyday library scoop.</p></div>
+    <div><h3>Churned</h3><p>Blade-churned fresh. Thick and extra creamy.</p></div>
+    <div><h3>Gelato</h3><p>Slow-churned, softer and silkier, served a little warmer.</p></div>
+    <div><h3>Smoothie and shake</h3><p>Any flavour, blended. Smoothies are lighter, shakes are thick.</p></div>
+  </div>
+</div></section>
+
+<section id="cart"><div class="wrap">
+  <h2>Your order</h2>
+  <p class="lead">Add items from the shelf, then send the order to the shop.</p>
+  <ul id="cartList"></ul>
+  <p class="total" id="cartTotal">Nothing added yet</p>
+  <a class="btn" id="wa" href="#cart" target="_blank" rel="noopener" hidden>Send order on WhatsApp</a>
+  <button type="button" class="btn alt" id="clr" hidden>Clear order</button>
+  <p class="note">Payment is made at the shop. This page does not take online payments.</p>
+</div></section>
+
+<section id="inquiry"><div class="wrap">
+  <h2>Send an inquiry</h2>
+  <p class="lead">Fill this in and choose how to send it. Your app will open with the message ready, and you tap send.</p>
+  <form class="inq" id="inq" novalidate>
+    <label>Customer name<input id="qn" name="name" autocomplete="name" required></label>
+    <label>Item name<input id="qi" name="item" list="items" required></label>
+    <datalist id="items"></datalist>
+    <div class="row">
+      <label>Quantity<input id="qq" name="qty" type="number" min="1" max="99" value="1" required></label>
+      <label>Mobile<input id="qm" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" pattern="[0-9+ ]{10,14}" required></label>
+    </div>
+    <label>Email<input id="qe" name="email" type="email" autocomplete="email" required></label>
+    <div>
+      <button type="button" class="btn" id="sendWa">Send on WhatsApp</button>
+      <button type="button" class="btn alt" id="sendMail">Send by email</button>
+      <button type="button" class="btn" id="sendBoth">Send on both</button>
+    </div>
+    <p class="note" id="qmsg" role="status"></p>
+  </form>
+</div></section>
+
+<section id="visit"><div class="wrap grid">
+  <div>
+    <h2>Opening hours</h2>
+    <table id="hours"></table>
+  </div>
+  <div>
+    <h2>Find the library</h2>
+    <dl>
+      <dt>Address</dt><dd>58 Neelkanth Villa Bungalows,<br>Shilaj, 380058</dd>
+      <dt>Phone</dt><dd><a href="tel:+919825802076">+91 98258 02076</a></dd>
+      <dt>Email</dt><dd><a href="mailto:rutam.sohamdave@gmail.com">rutam.sohamdave@gmail.com</a></dd>
+    </dl>
+    <p>
+      <a class="btn" href="tel:+919825802076">Call the shop</a>
+      <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=58+Neelkanth+Villa+Bungalows+Shilaj+380058" target="_blank" rel="noopener">Open in Maps</a>
+    </p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Rutam's Exotic ICE CREAM Library. Open Monday to Saturday, closed Sunday.</div></footer>
+
+<script>
+var flavours=[
+ {n:"Coconut Lime",c:"#d9f0a8",p:120,b:"#ffffff",d:"Tender coconut and zesty lime, bright and cooling."},
+ {n:"Strawberry Basil",c:"#f58ba2",p:150,b:"#c2143f",d:"Fresh strawberry swirled with sweet basil."},
+ {n:"Blue Lavender",c:"#8fb0ff",p:180,b:"#6b3fa0",d:"Floral lavender cream with a hint of honey."},
+ {n:"Kulfi Cardamom",c:"#ffd9a0",p:200,b:"#8a5a2b",d:"Slow-reduced milk, cardamom and crushed nuts."},
+ {n:"Pistachio Rose",c:"#9fd08f",p:230,b:"#4c8a3c",d:"Roasted pistachio with a light rose-petal finish."},
+ {n:"Dark Chocolate Chilli",c:"#c79a7e",p:260,b:"#7a1f1f",d:"Rich dark chocolate with a slow, warm chilli kick."},
+ {n:"Mango Saffron",c:"#ffb21f",p:300,b:"#e07b00",d:"Alphonso mango ripples through a saffron-milk base."},
+ {n:"Black Sesame",c:"#c9c2d6",p:340,b:"#2a1a4a",d:"Toasted black sesame, nutty and deeply smooth."}
+];
+var formats=[["Classic scoop",0],["Churned",40],["Gelato",60],["Smoothie",30],["Shake",50]];
+var toppings=[["Sprinkles",15],["Choco chips",20],["Caramel drizzle",25],["Roasted nuts",30],["Fresh fruit",40],["Brownie bits",50]];
+var cart=[],cur=0;
+function art(c,f,b){
+  var cup=(f==="Smoothie"||f==="Shake");
+  if(cup)return '<svg viewBox="0 0 120 150" role="img" aria-label="'+f+' glass"><path d="M25 40 L95 40 L85 140 Q60 148 35 140Z" fill="'+c+'" stroke="#2a1a4a" stroke-width="3"/><rect x="20" y="30" width="80" height="14" rx="6" fill="#fffaf3" stroke="#2a1a4a" stroke-width="3"/><path d="M75 30 L88 4" stroke="#e8456b" stroke-width="6" stroke-linecap="round"/></svg>';
+  return '<svg viewBox="0 0 120 170" role="img" aria-label="Scoop of ice cream"><path d="M30 80 L60 165 L90 80Z" fill="#e0a85c" stroke="#2a1a4a" stroke-width="3"/><path d="M40 100 L80 100M46 120 L74 120M36 90 L68 150M84 90 L52 150" stroke="#b9762f" stroke-width="2"/><path d="M22 80 Q22 28 60 28 Q98 28 98 80 Q90 92 80 82 Q70 96 60 82 Q50 94 40 82 Q30 92 22 80Z" fill="'+c+'" stroke="#2a1a4a" stroke-width="3"/><g fill="'+b+'"><circle cx="40" cy="55" r="3.5"/><circle cx="62" cy="45" r="3"/><circle cx="80" cy="58" r="3.5"/><circle cx="50" cy="72" r="3"/><circle cx="72" cy="74" r="3.5"/><circle cx="88" cy="70" r="2.5"/></g><circle cx="60" cy="20" r="7" fill="#e8456b" stroke="#2a1a4a" stroke-width="3"/></svg>';
+}
+var shelf=document.getElementById("shelfEl"),pick=document.getElementById("pick");
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function radio(name,val,label,checked,cb){
+  var l=el("label");var i=el("input");i.type="radio";i.name=name;i.value=val;i.checked=checked;i.addEventListener("change",cb);
+  l.appendChild(i);l.appendChild(document.createTextNode(label));return l;
+}
+var fmt=0,tops=[];
+function price(){var p=flavours[cur].p+formats[fmt][1];tops.forEach(function(t){p+=toppings[t][1]});return p}
+function show(i){
+  if(i!==cur){fmt=0;tops=[]}cur=i;var f=flavours[i];
+  Array.prototype.forEach.call(shelf.children,function(b,j){b.setAttribute("aria-pressed",j===i)});
+  pick.innerHTML="";
+  var im=el("div");im.innerHTML=art(f.c,formats[fmt][0],f.b);
+  var box=el("div");
+  box.appendChild(el("div","call","Call no. ICE-"+String(i+1).padStart(2,"0")));
+  box.appendChild(el("h3","",f.n));box.appendChild(el("p","",f.d));
+  var fs=el("fieldset"),lg=el("legend","","Choose a style");fs.appendChild(lg);var o=el("div","opts");
+  formats.forEach(function(x,k){o.appendChild(radio("fmt",k,x[0]+(x[1]?" +₹"+x[1]:""),k===fmt,function(){fmt=k;show(cur)}))});
+  fs.appendChild(o);box.appendChild(fs);
+  var ts=el("fieldset");ts.appendChild(el("legend","","Add toppings"));var to=el("div","opts");
+  toppings.forEach(function(x,k){
+    var l=el("label");var c=el("input");c.type="checkbox";c.checked=tops.indexOf(k)>-1;
+    c.addEventListener("change",function(){var p=tops.indexOf(k);if(p>-1)tops.splice(p,1);else tops.push(k);show(cur)});
+    l.appendChild(c);l.appendChild(document.createTextNode(x[0]+" +₹"+x[1]));to.appendChild(l);
+  });
+  ts.appendChild(to);box.appendChild(ts);
+  box.appendChild(el("div","price","₹"+price()));
+  var b=el("button","btn","Add to order");b.type="button";
+  b.addEventListener("click",function(){
+    cart.push({n:f.n,f:formats[fmt][0],t:tops.map(function(k){return toppings[k][0]}),p:price()});drawCart();
+  });
+  box.appendChild(b);
+  pick.appendChild(im);pick.appendChild(box);
+}
+flavours.forEach(function(f,i){
+  var b=el("button","spine");b.type="button";b.style.background=f.c;
+  b.style.height=(11+(i*7%5))+"rem";b.setAttribute("aria-pressed","false");b.setAttribute("aria-label",f.n+", ₹"+f.p);
+  var a=el("span","c",String(i+1).padStart(2,"0")),t=el("span","t",f.n);
+  b.appendChild(a);b.appendChild(t);
+  b.addEventListener("click",function(){show(i)});
+  shelf.appendChild(b);
+});
+var list=document.getElementById("cartList"),tot=document.getElementById("cartTotal"),wa=document.getElementById("wa"),clr=document.getElementById("clr");
+function drawCart(){
+  list.innerHTML="";var sum=0;
+  cart.forEach(function(x,k){
+    sum+=x.p;var li=el("li");var d=el("div");d.appendChild(el("span","",x.n+", "+x.f));
+    if(x.t.length)d.appendChild(el("small","","With "+x.t.join(", ")));
+    var r=el("div");r.appendChild(document.createTextNode("₹"+x.p+" "));
+    var rm=el("button","rm","Remove");rm.type="button";rm.addEventListener("click",function(){cart.splice(k,1);drawCart()});
+    r.appendChild(rm);li.appendChild(d);li.appendChild(r);list.appendChild(li);
+  });
+  tot.textContent=cart.length?"Total ₹"+sum:"Nothing added yet";
+  wa.hidden=clr.hidden=!cart.length;
+  var msg="Hi, I'd like to order from Rutam's Exotic ICE CREAM Library:\n"+cart.map(function(x){return "- "+x.n+" ("+x.f+")"+(x.t.length?" with "+x.t.join(", "):"")+" ₹"+x.p}).join("\n")+"\nTotal ₹"+sum;
+  wa.href="https://wa.me/919825802076?text="+encodeURIComponent(msg);
+}
+clr.addEventListener("click",function(){cart=[];drawCart()});
+
+var dl=document.getElementById("items");
+flavours.forEach(function(f){var o=document.createElement("option");o.value=f.n;dl.appendChild(o)});
+var inq=document.getElementById("inq"),qmsg=document.getElementById("qmsg");
+function inqText(){
+  var g=function(id){return document.getElementById(id).value.trim()};
+  return "New inquiry, Rutam's Exotic ICE CREAM Library\nName: "+g("qn")+"\nItem: "+g("qi")+"\nQuantity: "+g("qq")+"\nMobile: "+g("qm")+"\nEmail: "+g("qe");
+}
+function go(url){var a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+function ready(){if(!inq.checkValidity()){inq.reportValidity();qmsg.textContent="Please fill every field correctly.";return false}qmsg.textContent="Opening your app. Tap send there to finish.";return true}
+document.getElementById("sendWa").addEventListener("click",function(){if(ready())go("https://wa.me/919825802076?text="+encodeURIComponent(inqText()))});
+function mailUrl(){return "mailto:rutam.sohamdave@gmail.com?subject="+encodeURIComponent("Inquiry: "+document.getElementById("qi").value.trim())+"&body="+encodeURIComponent(inqText())}
+document.getElementById("sendMail").addEventListener("click",function(){if(ready())go(mailUrl())});
+document.getElementById("sendBoth").addEventListener("click",function(){
+  if(!ready())return;
+  var a=document.createElement("a");a.href=mailUrl();document.body.appendChild(a);a.click();a.remove();
+  go("https://wa.me/919825802076?text="+encodeURIComponent(inqText()));
+  qmsg.textContent="Opening email and WhatsApp. If only one opened, come back to this page and tap the other button.";
+});
+show(0);drawCart();
+
+var days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var tbl=document.getElementById("hours");
+var nowIST=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"}));
+var today=nowIST.getDay();
+[1,2,3,4,5,6,0].forEach(function(d){
+  var tr=document.createElement("tr");if(d===today)tr.className="today";
+  var a=document.createElement("td");a.textContent=days[d];
+  var b=document.createElement("td");b.textContent=d===0?"Closed":"9:00 am to 10:00 pm";
+  tr.appendChild(a);tr.appendChild(b);tbl.appendChild(tr);
+});
+var mins=nowIST.getHours()*60+nowIST.getMinutes();
+var open=today!==0&&mins>=540&&mins<1320;
+var st=document.getElementById("status");
+st.className="status "+(open?"open":"closed");
+document.getElementById("statusText").textContent=open?"Open now, until 10 pm":(today===0?"Closed today. Back Monday at 9 am":"Closed now. Opens 9 am to 10 pm, Monday to Saturday");
+</script>
+</body>
+</html>
